@@ -386,7 +386,73 @@ def render_home_page() -> None:
             '</div>'
             '</div>'
         )
-        st.markdown(progress_html, unsafe_allow_html=True)
+    st.markdown(progress_html, unsafe_allow_html=True)
+
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+    st.markdown(
+        cloud_bar_html("", "Pembagian Tugas Kelompok", f"{len(TEAM_MEMBERS)} Anggota"),
+        unsafe_allow_html=True,
+    )
+
+    tugas_list = [
+        (
+            1,
+            "Asrowi Nan Syah",
+            "Home & Navigasi Aplikasi",
+            "Membuat halaman Home, deskripsi aplikasi, informasi anggota kelompok, sidebar, dan navigasi antarmodul.",
+        ),
+        (
+            2,
+            "Nabila Rahmalia Putri",
+            "Supervised Learning",
+            "Mengembangkan modul supervised learning, pemilihan target dan fitur, algoritma klasifikasi/regresi, pengaturan parameter, training-testing, serta evaluasi model.",
+        ),
+        (
+            3,
+            "Faza Faishal Dafi Fadillah",
+            "Unsupervised Learning",
+            "Mengembangkan modul unsupervised learning, pemilihan fitur, algoritma clustering, pengaturan parameter, hasil cluster, visualisasi, dan evaluasi clustering.",
+        ),
+        (
+            4,
+            "Meiliani Wisudawaty Dorce Ayu Sahoo",
+            "Upload Data & Preprocessing",
+            "Membuat fitur upload CSV, preview dataset, informasi dasar dataset, pengecekan missing values, dan preprocessing data.",
+        ),
+        (
+            5,
+            "Adhelia Larasati",
+            "Results, Visualisasi & Deployment",
+            "Mengembangkan halaman Results, tabel hasil analisis, visualisasi, fitur download CSV, membantu integrasi aplikasi, deployment, dan dokumentasi GitHub.",
+        ),
+    ]
+
+    tugas_rows = "".join(
+        f'<tr style="border-bottom:1px solid #eadfcb;">'
+        f'<td style="padding:10px 12px;text-align:center;font-weight:700;color:#314250;vertical-align:top;">{no}</td>'
+        f'<td style="padding:10px 12px;font-weight:600;color:#314250;vertical-align:top;">{html.escape(nama)}</td>'
+        f'<td style="padding:10px 12px;font-weight:600;color:#314250;vertical-align:top;">{html.escape(tugas)}</td>'
+        f'<td style="padding:10px 12px;color:#4a5a68;line-height:1.5;vertical-align:top;">{html.escape(detail)}</td>'
+        f'</tr>'
+        for no, nama, tugas, detail in tugas_list
+    )
+
+    tugas_card_html = (
+        '<div class="Sigma-card no-ribbon" style="overflow-x:auto;padding:12px 16px;">'
+        '<table style="width:100%;border-collapse:collapse;font-size:0.92rem;text-align:left;">'
+        '<thead>'
+        '<tr style="border-bottom:2px solid #d9cbb3;color:#314250;">'
+        '<th style="padding:10px 12px;width:52px;text-align:center;">No.</th>'
+        '<th style="padding:10px 12px;width:22%;">Nama Anggota</th>'
+        '<th style="padding:10px 12px;width:22%;">Pembagian Tugas</th>'
+        '<th style="padding:10px 12px;">Detail Pekerjaan</th>'
+        '</tr>'
+        '</thead>'
+        f'<tbody>{tugas_rows}</tbody>'
+        '</table>'
+        '</div>'
+    )
+    st.markdown(tugas_card_html, unsafe_allow_html=True)
 
 
 # =========================================================
