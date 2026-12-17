@@ -415,7 +415,7 @@ def render_home_page() -> None:
         ),
         (
             4,
-            "Meiliani Wisudawaty Dorce Ayu Sahoo",
+            "Meiliani Wisudawaty Dorce Ayu Sahoe",
             "Upload Data & Preprocessing",
             "Membuat fitur upload CSV, preview dataset, informasi dasar dataset, pengecekan missing values, dan preprocessing data.",
         ),
